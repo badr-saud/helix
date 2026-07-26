@@ -1,0 +1,13 @@
+theme='everforest_dark'
+
+[keys.insert]
+k={j = 'normal_mode'}
+
+[editor]
+clipboard-provider = "win32-yank"
+cursorline=true
+
+[editor.cursor-shape]
+insert='bar'
+normal='block'
+select='underline'
