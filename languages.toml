@@ -13,4 +13,16 @@ name = "python"
 formatter = { command = "ruff", args = ["format", "-"] }
 auto-format = true
 
+[[language]]
+name = "markdown"
+soft-wrap = { enable = true }
+
+[[language]]
+name = "dockerfile"
+auto-format = true
+
+[[language]]
+name = "docker-compose"
+auto-format = true
+
 
