@@ -3,4 +3,39 @@ name = "rust"
 formatter = { command = "rustfmt" }
 auto-format = true
 
+[[language]]
+name = "go"
+formatter = { command = "goimports" }
+auto-format = true
 
+[[language]]
+name = "python"
+formatter = { command = "ruff", args = ["format", "-"] }
+auto-format = true
+
+[[language]]
+name = "markdown"
+soft-wrap = { enable = true }
+
+[[language]]
+name = "dockerfile"
+auto-format = true
+
+[[language]]
+name = "docker-compose"
+auto-format = true
+
+[[language]]
+name = "javascript"
+formatter = { command = "prettier", args = ["--parser", "babel"] }
+auto-format = true
+
+[[language]]
+name = "jsx"
+formatter = { command = "prettier", args = ["--parser", "babel"] }
+auto-format = true
+
+[[language]]
+name = "latex"
+formatter = { command = "latexindent", args = ["-"] }
+auto-format = true
