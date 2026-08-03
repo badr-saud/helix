@@ -25,4 +25,17 @@ auto-format = true
 name = "docker-compose"
 auto-format = true
 
+[[language]]
+name = "javascript"
+formatter = { command = "prettier", args = ["--parser", "babel"] }
+auto-format = true
 
+[[language]]
+name = "jsx"
+formatter = { command = "prettier", args = ["--parser", "babel"] }
+auto-format = true
+
+[[language]]
+name = "latex"
+formatter = { command = "latexindent", args = ["-"] }
+auto-format = true
