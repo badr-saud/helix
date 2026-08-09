@@ -3,6 +3,15 @@ theme='everforest_dark'
 [keys.insert]
 k={j = 'normal_mode'}
 
+[keys.normal]
+C-y = [
+  ':sh rm -f /tmp/yazi-chooser',
+  ':insert-output yazi "%{buffer_name}" --chooser-file=/tmp/yazi-chooser',
+  ':sh printf "\x1b[?1049h\x1b[?2004h" > /dev/tty',
+  ':open %sh{cat /tmp/yazi-chooser}',
+  ':redraw',
+]
+
 [editor]
 cursorline=true
 

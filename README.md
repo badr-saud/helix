@@ -23,6 +23,7 @@ and format-on-save. Status reflects this machine as of the last check.
 | JavaScript/JSX (React) | `prettier` | Formatter | ❌ Not installed | `npm install -g prettier` |
 | LaTeX | `texlab` | Language server | ❌ Not installed | `cargo install texlab` (or via distro package, e.g. `pacman -S texlab`) |
 | LaTeX | `latexindent` | Formatter | ❌ Not installed | Ships with most TeX Live installs; otherwise your distro's `texlive-*` / `perl-latexindent` package |
+| — | `yazi` | File picker (`Ctrl-y`) | ❌ Not installed | Your distro's package manager (e.g. `pacman -S yazi`), or see [yazi-rs.github.io/docs/installation](https://yazi-rs.github.io/docs/installation) |
 
 Go and Node-based tools (`gopls`, `goimports`, the npm-installed language servers)
 require the Go toolchain and Node.js/npm to be installed first, and their bin
@@ -40,6 +41,20 @@ hx --health <language>
 
 e.g. `hx --health go`, `hx --health python`, `hx --health dockerfile`, `hx --health jsx`,
 `hx --health latex`.
+
+## File picker (Yazi)
+
+`Ctrl-y` in normal mode suspends the current buffer view and opens
+[Yazi](https://yazi-rs.github.io/) as a file picker; selecting a file in Yazi (or
+quitting without a selection) returns you to Helix and opens whatever was chosen.
+
+Requires `yazi` installed and on `PATH`. Uses `%sh{}` command interpolation, which
+needs Helix ≥ 25.01.1 (this repo's config assumes the default `sh -c` shell — no
+`editor.shell` override needed on Linux).
+
+If the screen looks corrupted after returning from Yazi, press `Ctrl-l` to force a
+redraw — this is a known rough edge with terminal alternate-screen handling on some
+terminal emulators/multiplexers, not specific to this config.
 
 ## Clipboard
 
