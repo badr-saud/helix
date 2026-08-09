@@ -3,8 +3,17 @@ theme='everforest_dark'
 [keys.insert]
 k={j = 'normal_mode'}
 
+[keys.normal]
+C-y = [
+  ':sh Remove-Item -Force -ErrorAction SilentlyContinue $env:TEMP\yazi-chooser',
+  ':insert-output yazi "%{buffer_name}" --chooser-file=$env:TEMP\yazi-chooser',
+  ':open %sh{Get-Content $env:TEMP\yazi-chooser}',
+  ':redraw',
+]
+
 [editor]
 cursorline=true
+shell = ["pwsh", "-NoProfile", "-Command"]
 
 [editor.cursor-shape]
 insert='bar'
